@@ -1,3 +1,17 @@
 * text=auto eol=lf
 vendor/FIX44.xml -text
 vendor/QUICKFIX-LICENSE -text
+
+# Language statistics only. Keep application code and tests in the count.
+# Python release, launcher and CI helpers remain part of this repository.
+/.github/ci/policy.py -linguist-detectable
+/tools/check_dotnet11.py -linguist-detectable
+/tools/check_package.py -linguist-detectable
+/tools/check_release.py -linguist-detectable
+/tools/check_tech_refresh.py -linguist-detectable
+/tools/ci/ci_host_controller.py -linguist-detectable
+/tools/ci/ci_host_guard.py -linguist-detectable
+/tools/ci/ci_pipeline.py -linguist-detectable
+/tools/ci/frl01_phase.py -linguist-detectable
+/tools/package.py -linguist-detectable
+/tools/sdk11_ci_facts.py -linguist-detectable
