@@ -1,9 +1,18 @@
 # Financial Reconciliation Ledger
 
+Maintained by [Pouria Jamali](https://github.com/pouriajamali) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 A guided .NET/SQLite exercise: balanced synthetic journal posts, exact retry
 receipts and offline statement comparison. **No real money or account connection.**
 The useful result is the engineering decision and its evidence: what is rejected,
 what survives a controlled process interruption, and which test demonstrates it.
+
+**Reconciling a retry**
+
+```mermaid
+flowchart LR
+    A["Balanced journal entry"] --> B["Stored receipt"] --> C["Retry returns same receipt"] --> D["Compare with statement"]
+```
 
 ## .NET 11 maintenance: 0.1.0-preview.3
 
@@ -212,3 +221,5 @@ retains SDK 10.0.404/runtime 10.0.15 and its original signatures, source and ass
 [Preview.1](https://github.com/pouriajamali/financial-reconciliation-ledger/releases/tag/v0.1.0-preview.1)
 also remains unchanged. [CI policy](docs/CI-POLICY.md) describes the local delivery
 exception and the retained workflow configuration.
+
+GitHub Actions is disabled. Workflow links describe earlier runs or configuration. Use the local checks above for this revision.
