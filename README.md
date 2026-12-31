@@ -4,6 +4,10 @@ An offline .NET/SQLite practice ledger for developers reviewing synthetic journa
 entries, idempotent retries and reconciliation. **Preview 0.1.0-preview.4** adds
 account-level balance comparison for cases where an equal total masks errors.
 
+**Refund demo (.NET 10).** [Replay a €35 refund](examples/refund-migration/README.md) across three in-memory ledgers. In one of ten cases, retrying with the same key produces two HTTP 200 responses. The faulty handler posts €70 in total instead of €35.
+
+The main project pins SDK `11.0.100`. To run the refund demo with SDK 10 and ASP.NET Core, copy only `Program.cs` and `Payments.csproj` from `examples/refund-migration/` to an empty folder outside the repository. The linked guide includes the commands.
+
 Maintained by [Pouria Jamali](https://github.com/pouriajamali) ·
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -38,9 +42,6 @@ records. It performs no currency conversion or account connection.
 [Input contract and upgrade guide](docs/ACCOUNT-BALANCES.md) ·
 [Release notes](docs/RELEASE-v0.1.0-preview.4.md) ·
 [Verify provenance](PROVENANCE.md)
-
-The separate [.NET 10 refund-migration example](examples/refund-migration/README.md)
-replays ten synthetic refund cases across three isolated in-memory ledgers.
 
 ## Earlier .NET 11 native preview.3
 
