@@ -5,7 +5,7 @@ using Microsoft.Data.Sqlite;
 using ReconciliationLedger;
 using App = ReconciliationLedger.Program;
 
-internal static class Program
+internal static partial class Program
 {
     private static string Root = "";
     private static int Passed, Failed, Skipped;
@@ -593,6 +593,7 @@ internal static class Program
             var r = Reconcile.Compare(snapshot, new(b.Id, "LAB", 2, 2, [new("B", 200), new("A", 100)]));
             Assert(r.Outcome == "pass" && r.Provenance == "UNVERIFIED" && r.Freshness == "NOT_CHECKED" && r.ExternalCompleteness == "NOT_PROVEN");
         });
+        BalanceTests();
         Test("comparison-exact-error-counts", () =>
         {
             var r = Reconcile.Compare(snapshot, new(b.Id, "LAB", 2, 2, [new("A", 99), new("X", 1), new("X", 2), new("A", 98)]));

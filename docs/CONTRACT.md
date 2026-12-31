@@ -1,5 +1,7 @@
 # Synthetic ledger contract v1
 
+See [Account-balance reconciliation](ACCOUNT-BALANCES.md) for the separate synthetic account-record input and report schemas.
+
 The public exercise is fixed to synthetic-ledger-v1, LAB scale2, cash/clearing/fees.
 It is not a bank, ledger service, arbitrary SQLite repair or accounting certification.
 

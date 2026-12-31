@@ -12,7 +12,20 @@ a previously trusted checkout before accepting a new download. A key and a
 fingerprint obtained together from the same untrusted release are not independent
 identity proof. The key is public; never share or request the private signing key.
 
-## Current preview and frozen source
+## Source preview.4
+
+[Preview.4](https://github.com/pouriajamali/financial-reconciliation-ledger/releases/tag/v0.1.0-preview.4)
+uses the portfolio release-signing key with fingerprint
+`SHA256:bfGqkoLmdzHUZUsipITz8XS/0jb7dx0Yn8NgVAQk8SI`. Confirm the fingerprint
+independently and obtain the corresponding public key from the
+[maintainer's registered GitHub SSH signing keys](https://api.github.com/users/pouriajamali/ssh_signing_keys).
+Use the exact preview.4 source ZIP, `SHA256SUMS.txt` and `SHA256SUMS.txt.sig`
+from the release. Verify the checksum signature in the SSH `file` namespace
+for principal `pouriajamali`, then verify the ZIP against the signed checksum.
+The commands below show the same verification steps for preview.3 with its own
+fingerprint and asset names.
+
+## Earlier native preview.3 and frozen source
 
 The examples select [v0.1.0-preview.3](https://github.com/pouriajamali/financial-reconciliation-ledger/releases/tag/v0.1.0-preview.3).
 Its signed annotated tag, native BUILD-MANIFEST.json and VALIDATION.json identify

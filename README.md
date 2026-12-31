@@ -1,22 +1,48 @@
 # Financial Reconciliation Ledger
 
-[When two successful refund responses hide a duplicate posting](examples/refund-migration/README.md) · Standalone .NET 10 demo. Replay ten synthetic refund cases across three isolated in-memory ledgers.
+An offline .NET/SQLite practice ledger for developers reviewing synthetic journal
+entries, idempotent retries and reconciliation. **Preview 0.1.0-preview.4** adds
+account-level balance comparison for cases where an equal total masks errors.
 
-Maintained by [Pouria Jamali](https://github.com/pouriajamali) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+Maintained by [Pouria Jamali](https://github.com/pouriajamali) ·
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-A guided .NET/SQLite exercise: balanced synthetic journal posts, exact retry
-receipts and offline statement comparison. **No real money or account connection.**
-The useful result is the engineering decision and its evidence: what is rejected,
-what survives a controlled process interruption, and which test demonstrates it.
+## Replay two offsetting account differences
 
-**Reconciling a retry**
+Both sets of XTS records total 3,000 minor units. The cash balance is 100 high
+and clearing is 100 low. The report keeps both discrepancies, with their
+reason and a JSON Pointer to each source record.
 
 ```mermaid
 flowchart LR
-    A["Balanced journal entry"] --> B["Stored receipt"] --> C["Retry returns same receipt"] --> D["Compare with statement"]
+    Read["Compare synthetic records by currency, account and record ID"] --> Cash["Cash +100 minor units"]
+    Read --> Clearing["Clearing −100 minor units"]
+    Cash --> Result["XTS total 0 · two discrepancies · exit 2"]
+    Clearing --> Result
 ```
 
-## .NET 11 maintenance: 0.1.0-preview.3
+From the root of the tagged checkout, use the pinned .NET SDK 11.0.100.
+
+```sh
+dotnet restore src/Ledger --locked-mode
+dotnet build src/Ledger -c Release --no-restore
+dotnet src/Ledger/bin/Release/net11.0/ledger.dll reconcile-balances examples/account-netting/offsets.json > balances.json
+```
+
+Expect exit code 2 and a complete machine-readable report in `balances.json`
+with XTS delta 0 and two `AMOUNT_MISMATCH` records. Exit 0 indicates agreement.
+Exit 1 indicates an incomplete comparison. The command uses synthetic local
+records. It performs no currency conversion or account connection.
+
+[Preview.4 source and verification files](https://github.com/pouriajamali/financial-reconciliation-ledger/releases/tag/v0.1.0-preview.4) ·
+[Input contract and upgrade guide](docs/ACCOUNT-BALANCES.md) ·
+[Release notes](docs/RELEASE-v0.1.0-preview.4.md) ·
+[Verify provenance](PROVENANCE.md)
+
+The separate [.NET 10 refund-migration example](examples/refund-migration/README.md)
+replays ten synthetic refund cases across three isolated in-memory ledgers.
+
+## Earlier .NET 11 native preview.3
 
 SDK 11.0.100, net11.0, stable C# 15 and self-contained runtime 11.0.0.
 Microsoft.Data.Sqlite/Core 10.0.15 and SQLitePCLRaw 2.1.13 retain their exact
@@ -40,7 +66,7 @@ Download the HTML and open it locally in a current browser. Select both files
 from one report folder, choose **Open report**, then filter by discrepancy
 type. The viewer checks the exact summary SHA-256 and its book, statement and
 snapshot identities before showing any rows. The files stay in the browser.
-The [sample negative report](#try-the-ready-package) shows `DEMO_A` under
+The [sample negative report](#try-the-preview3-native-package) shows `DEMO_A` under
 **Wrong amount** at statement row 1.
 See the [viewer guide](docs/REPORT-VIEWER.md).
 
@@ -60,7 +86,7 @@ Both summary formats, exit codes, strict input JSON, LAB/scale2 accounts and sav
 receipts remain compatible. Only standalone comparison adds the file; `demo` keeps
 its existing output. No posting/settlement action or human case queue is added.
 
-## Try the ready package
+## Try the preview.3 native package
 
 [Preview v0.1.0-preview.3 and downloads](https://github.com/pouriajamali/financial-reconciliation-ledger/releases/tag/v0.1.0-preview.3)
 contains self-contained Windows x64 and Ubuntu 24.04/glibc x64 bundles, plus source.
@@ -210,7 +236,7 @@ No customer demand, sales, revenue, exclusive authorship or independent-skill cl
 
 [CI resource policy](docs/CI-POLICY.md): Actions remains unused for this owner-authorized local delivery.
 
-## Source and published runtime
+## Preview.3 source and published runtime
 
 Reproduce preview.3 from its [signed tag](https://github.com/pouriajamali/financial-reconciliation-ledger/tree/v0.1.0-preview.3).
 `BUILD-MANIFEST.json` binds each native package to its exact commit and tree;

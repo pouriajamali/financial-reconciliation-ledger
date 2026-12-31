@@ -61,6 +61,11 @@ internal static class Program
                         limits = Report.Limits
                     };
                     break;
+                case ["reconcile-balances", var balances]:
+                    var balanceComparison = AccountBalances.Compare(Safe.Read(balances));
+                    report = balanceComparison.Report;
+                    exit = balanceComparison.Agrees ? 0 : 2;
+                    break;
                 case ["demo", var output]:
                     report = Demo.Run(output);
                     break;

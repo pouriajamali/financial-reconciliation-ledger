@@ -1,0 +1,11 @@
+{
+  "schema": "synthetic-account-balance-input-v1",
+  "expected": [
+    { "currency": "XTS", "scale": 2, "account": "cash", "recordId": "OPEN", "amountMinor": 1000 },
+    { "currency": "XTS", "scale": 2, "account": "clearing", "recordId": "OPEN", "amountMinor": 2000 }
+  ],
+  "observed": [
+    { "currency": "XTS", "scale": 2, "account": "cash", "recordId": "OPEN", "amountMinor": 1100 },
+    { "currency": "XTS", "scale": 2, "account": "clearing", "recordId": "OPEN", "amountMinor": 1900 }
+  ]
+}
