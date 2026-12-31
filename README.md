@@ -1,5 +1,7 @@
 # Financial Reconciliation Ledger
 
+[When two successful refund responses hide a duplicate posting](examples/refund-migration/README.md) · Standalone .NET 10 demo. Replay ten synthetic refund cases across three isolated in-memory ledgers.
+
 Maintained by [Pouria Jamali](https://github.com/pouriajamali) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 A guided .NET/SQLite exercise: balanced synthetic journal posts, exact retry
